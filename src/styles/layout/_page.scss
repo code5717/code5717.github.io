@@ -1,0 +1,17 @@
+@use '../abstracts/breakpoints' as bp;
+
+.page {
+  display: grid;
+  row-gap: var(--section-space);
+  padding-block-start: var(--space-lg);
+}
+
+.page > * {
+  min-inline-size: 0;
+}
+
+@include bp.short-landscape {
+  .page {
+    padding-block-start: var(--space-2xs);
+  }
+}

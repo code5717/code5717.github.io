@@ -1,0 +1,4 @@
+Fonts downloaded from Google Fonts on 2026-09-10. Latin subsets.
+instrument-serif-normal-400.woff2: https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2
+manrope-normal-400.woff2: https://fonts.gstatic.com/s/manrope/v20/xn7gYHE41ni1AdIRggexSg.woff2
+Licenses: https://github.com/google/fonts/tree/main/ofl

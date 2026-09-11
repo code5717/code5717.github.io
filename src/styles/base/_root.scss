@@ -1,0 +1,15 @@
+html {
+  color-scheme: dark;
+  background: var(--color-base-0);
+  scroll-padding-top: var(--header-offset);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+#main,
+section[id] {
+  scroll-margin-top: var(--header-offset);
+}

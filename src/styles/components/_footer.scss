@@ -1,0 +1,40 @@
+@use '../abstracts/mixins' as mix;
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: start;
+  gap: var(--space-sm) var(--space-xl);
+  margin-block-start: var(--space-4xl);
+  padding-block: var(--space-2xl) 0;
+  border-block-start: var(--rule-width) solid var(--color-line);
+}
+
+.footer p {
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+}
+
+.footer__brand {
+  min-inline-size: 0;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-mark);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.footer__links a {
+  @include mix.text-link;
+  min-inline-size: var(--control-size);
+}

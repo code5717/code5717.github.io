@@ -1,0 +1,122 @@
+// Sole :root emitter. Keep maps in lockstep with /tokens.css; do not @use that file.
+$color: (
+  base-0: oklch(15.4483% 0.00926 223.637),
+  base-50: oklch(17.2775% 0.01124 229.826),
+  base-100: oklch(19.8883% 0.01213 225.894),
+  base-150: oklch(22.4634% 0.01406 229.773),
+  base-200: oklch(25.2539% 0.01601 224.304),
+  base-300: oklch(30.3466% 0.01967 223.425),
+  line: oklch(37.4750% 0.02219 218.852),
+  line-strong: oklch(53.8857% 0.02335 173.261),
+  text: oklch(95.4196% 0.00856 128.561),
+  muted: oklch(82.4% 0.012 159.8),
+  accent: oklch(91.4842% 0.19756 118.810),
+  accent-ink: oklch(18.4260% 0.01520 132.017),
+  hover: oklch(85.3331% 0.01529 158.194),
+  error: oklch(83.9134% 0.08916 30.983),
+  disabled: oklch(64.3937% 0.02282 165.701),
+  focus: var(--color-accent),
+  overlay: oklch(12% 0.01 200 / 0.8),
+);
+
+$font: (
+  display: "'Instrument Serif', Georgia, serif",
+  body: "'Manrope', Arial, sans-serif",
+);
+
+$space: (
+  3xs: 0.25rem,
+  2xs: 0.5rem,
+  xs: 0.75rem,
+  sm: 1rem,
+  md: 1.25rem,
+  lg: 1.5rem,
+  xl: 2rem,
+  2xl: 2.5rem,
+  3xl: 3rem,
+  4xl: 4rem,
+  5xl: 5rem,
+);
+
+$text: (
+  meta: 0.875rem,
+  body: 1.0625rem,
+  lede: 1.1875rem,
+  mark: 1.25rem,
+  card: clamp(1.5rem, 1.5rem + 0.7vw, 2.25rem),
+  title: clamp(2rem, 2rem + 1.5vw, 3.5rem),
+  hero: clamp(2.5rem, 2rem + 3vw, 5.5rem),
+);
+
+$ease: (
+  out: cubic-bezier(0.22, 1, 0.36, 1),
+  in: cubic-bezier(0.4, 0, 1, 1),
+  in-out: cubic-bezier(0.65, 0, 0.35, 1),
+);
+
+$duration: (
+  fast: 140ms,
+);
+
+$rule: (
+  width: 1px,
+  focus: 2px,
+  underline-offset: 2px,
+);
+
+$radius: (
+  sm: 0.25rem,
+);
+
+$layout: (
+  control-size: 2.75rem,
+  content-width: 94.375rem,
+  page-gutter: clamp(var(--space-sm), 2.8vw, var(--space-3xl)),
+  section-space: clamp(var(--space-3xl), 5vw, var(--space-5xl)),
+  header-offset: calc(var(--control-size) + var(--space-sm) + env(safe-area-inset-top, 0px)),
+  rail: 18rem,
+  shell-pad-left: max(var(--page-gutter), env(safe-area-inset-left, 0px)),
+  shell-pad-right: max(var(--page-gutter), env(safe-area-inset-right, 0px)),
+);
+
+@mixin emit-custom-properties {
+  :root {
+    @each $name, $value in $color {
+      --color-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $font {
+      --font-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $space {
+      --space-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $text {
+      --text-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $ease {
+      --ease-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $duration {
+      --dur-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $rule {
+      --rule-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $radius {
+      --radius-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $layout {
+      --#{$name}: #{$value};
+    }
+  }
+}
+
+@include emit-custom-properties;

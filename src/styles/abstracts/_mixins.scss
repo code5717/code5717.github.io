@@ -1,0 +1,64 @@
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    @content;
+  }
+}
+
+@mixin focus-visible {
+  outline: var(--rule-focus) solid var(--color-focus);
+  outline-offset: var(--space-3xs);
+}
+
+@mixin control-size($inline: true) {
+  min-block-size: var(--control-size);
+
+  @if $inline {
+    min-inline-size: var(--control-size);
+  }
+}
+
+@mixin control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  @include control-size;
+  padding: var(--space-xs);
+  border: var(--rule-width) solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-base-0);
+  color: var(--color-text);
+  line-height: 1;
+}
+
+@mixin justified-prose {
+  text-align: start;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+
+  @media (min-width: 40rem) {
+    text-align: justify;
+    text-align-last: start;
+    text-justify: inter-word;
+  }
+}
+
+@mixin text-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-size);
+  gap: var(--space-2xs);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule-width);
+  text-underline-offset: var(--rule-underline-offset);
+}

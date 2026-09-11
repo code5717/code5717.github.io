@@ -3,18 +3,17 @@ import { RESUME_PATH } from '../lib/nav';
 
 export default function SiteFooter() {
   return (
-    <footer className="footer" data-reveal>
-      <span className="footer__brand">{profile.name}</span>
-      <p>&copy; 2026 Production systems, research, and engineering work.</p>
+    <footer className="footer">
+      <p className="footer__brand">&copy; 2026 {profile.name}</p>
       <div className="footer__links">
-        <a href={RESUME_PATH} target="_blank" rel="noopener noreferrer" data-magnetic>
-          Download resume PDF
+        <a aria-label="GitHub profile, opens in a new tab" href={profile.contacts.github} target="_blank" rel="noopener noreferrer">
+          GitHub
         </a>
-        <a href={profile.contacts.portfolio} target="_blank" rel="noopener noreferrer" data-magnetic>
-          Portfolio home
+        <a aria-label="LinkedIn profile, opens in a new tab" href={profile.contacts.linkedin} target="_blank" rel="noopener noreferrer">
+          LinkedIn
         </a>
-        <a href={profile.contacts.github} target="_blank" rel="noopener noreferrer" data-magnetic>
-          GitHub profile
+        <a aria-label="Resume PDF, opens in a new tab" href={RESUME_PATH} target="_blank" rel="noopener noreferrer">
+          Resume
         </a>
       </div>
     </footer>

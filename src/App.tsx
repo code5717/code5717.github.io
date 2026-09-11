@@ -1,11 +1,8 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
-import { profile } from './data/profile';
-import { useToastMotion } from './lib/gsap/dom';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSiteMotion } from './lib/useSiteMotion';
 import { sectionIds, type SectionId } from './lib/nav';
 import SiteHeader from './components/SiteHeader';
 import HeroSection from './components/HeroSection';
-import NavGrid from './components/NavGrid';
 import ExperienceSection from './components/ExperienceSection';
 import SkillsSection from './components/SkillsSection';
 import ProjectsSection from './components/ProjectsSection';
@@ -13,9 +10,10 @@ import BackgroundSection from './components/BackgroundSection';
 import ConnectSection from './components/ConnectSection';
 import SiteFooter from './components/SiteFooter';
 
+const INERT_SELECTORS = 'main, .footer, .topbar, .skip-link';
+
 export default function App() {
   const siteRef = useRef<HTMLDivElement>(null);
-  const toastRef = useRef<HTMLDivElement>(null);
 
   useSiteMotion(siteRef);
 
@@ -23,12 +21,20 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('hero');
   const [topbarScrolled, setTopbarScrolled] = useState(false);
   const [activeExperience, setActiveExperience] = useState<number | null>(0);
-  const [toast, setToast] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
   const wasMenuOpenRef = useRef(false);
 
-  useToastMotion(toast, toastRef);
+  useEffect(() => {
+    const button = menuButtonRef.current;
+    if (!button) return;
+    const closeWhenHidden = () => {
+      if (!button.getClientRects().length) setMenuOpen(false);
+    };
+    const observer = new ResizeObserver(closeWhenHidden);
+    observer.observe(button);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setTopbarScrolled(window.scrollY > 12);
@@ -61,16 +67,28 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  useLayoutEffect(() => {
+    document.body.style.overflowY = menuOpen ? 'hidden' : '';
+    document.querySelectorAll<HTMLElement>(INERT_SELECTORS).forEach((element) => {
+      element.inert = menuOpen;
+    });
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflowY = '';
+      document.querySelectorAll<HTMLElement>(INERT_SELECTORS).forEach((element) => {
+        element.inert = false;
+      });
     };
   }, [menuOpen]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (wasMenuOpenRef.current && !menuOpen) {
-      window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+      const focused = document.activeElement;
+      if (focused === document.body || focused?.closest('#mobile-navigation')) {
+        const target = menuButtonRef.current?.getClientRects().length
+          ? menuButtonRef.current
+          : document.querySelector<HTMLElement>('.brand-mark');
+        target?.focus({ preventScroll: true });
+      }
     }
     wasMenuOpenRef.current = menuOpen;
   }, [menuOpen]);
@@ -107,28 +125,13 @@ export default function App() {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    firstMenuLinkRef.current?.focus();
+    const focusFrame = window.requestAnimationFrame(() => firstMenuLinkRef.current?.focus());
 
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [menuOpen]);
-
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 2600);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
-
-  const handleEmailClick = useCallback(async (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!navigator.clipboard?.writeText) return;
-
-    event.preventDefault();
-    try {
-      await navigator.clipboard.writeText(profile.contacts.email);
-      setToast('Email copied to clipboard');
-    } catch {
-      setToast(`Email: ${profile.contacts.email}`);
-    }
-  }, []);
 
   const handleToggleExperience = useCallback((index: number) => {
     setActiveExperience((current) => (current === index ? null : index));
@@ -140,9 +143,6 @@ export default function App() {
         Skip to main content
       </a>
 
-      <div className="chrome-grid" aria-hidden="true" />
-      <div className="chrome-vignette" aria-hidden="true" />
-
       <SiteHeader
         topbarScrolled={topbarScrolled}
         menuOpen={menuOpen}
@@ -153,26 +153,19 @@ export default function App() {
         onCloseMenu={() => setMenuOpen(false)}
       />
 
-      <main id="main" className="page">
+      <main id="main" className="page" tabIndex={-1}>
         <HeroSection />
-        <NavGrid />
         <ExperienceSection
           activeExperience={activeExperience}
           onToggleExperience={handleToggleExperience}
         />
-        <SkillsSection />
         <ProjectsSection />
+        <SkillsSection />
         <BackgroundSection />
-        <ConnectSection onEmailClick={handleEmailClick} />
+        <ConnectSection />
       </main>
 
       <SiteFooter />
-
-      {toast && (
-        <div ref={toastRef} className="site-toast" role="status" aria-live="polite">
-          {toast}
-        </div>
-      )}
     </div>
   );
 }

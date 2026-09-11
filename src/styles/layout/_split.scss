@@ -1,0 +1,50 @@
+@use '../abstracts/breakpoints' as bp;
+@use '../abstracts/mixins' as mix;
+
+.content-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-xl);
+}
+
+.content-split > * {
+  min-inline-size: 0;
+}
+
+.section-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: start;
+}
+
+.section-copy h2 {
+  font-size: var(--text-title);
+}
+
+.section-copy p {
+  max-inline-size: 100%;
+  margin-block-start: var(--space-sm);
+  color: var(--color-muted);
+  text-align: start;
+  text-wrap: pretty;
+}
+
+.section-copy a {
+  @include mix.text-link;
+  margin-block-start: var(--space-xs);
+}
+
+@include bp.up(lg) {
+  .content-split {
+    grid-template-columns: minmax(12rem, var(--rail)) minmax(0, 1fr);
+    column-gap: var(--space-3xl);
+    row-gap: var(--space-xl);
+  }
+
+  .section-copy {
+    position: sticky;
+    top: var(--header-offset);
+  }
+}

@@ -1,0 +1,27 @@
+/* Hallmark · macrostructure: personal engineering record · genre: editorial · theme: existing palette · tone: direct · anchor hue: 120
+ * Hero: text-led identity and focus · nav: compact adaptive index · footer: compact credits
+ * Audit remediation preserves the existing content order; this is not a new catalog composition.
+ */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V3 */
+
+@use 'abstracts/tokens';
+@use 'abstracts/mixins';
+@use 'abstracts/breakpoints';
+@use 'base/fonts';
+@use 'base/root';
+@use 'base/reset';
+@use 'base/typography';
+@use 'layout/shell';
+@use 'layout/page';
+@use 'layout/split';
+@use 'components/skip-link';
+@use 'components/topbar';
+@use 'components/mobile-menu';
+@use 'components/hero';
+@use 'components/button';
+@use 'components/timeline';
+@use 'components/projects';
+@use 'components/skills';
+@use 'components/background';
+@use 'components/contact';
+@use 'components/footer';

@@ -1,37 +1,65 @@
-import { profile, type ProjectEntry } from '../data/profile';
+import { profile, type ProjectEntry, type ProjectGroup } from '../data/profile';
+
+export type ProjectImage = {
+  webp: string;
+  webpSrcSet: string;
+  fallback: string;
+  width: number;
+  height: number;
+};
+
+export type ProjectVisual = 'screenshot' | 'illustration';
 
 export type DisplayProject = ProjectEntry & {
-  image: string;
-  imageAlt: string;
-  summary: string;
+  image?: ProjectImage;
+  imageAlt?: string;
+  visual: ProjectVisual;
   tags: string[];
 };
 
+const PROJECT_IMAGE_SIZE = { width: 960, height: 600 } as const;
+
 const tagKeywords: [string, RegExp][] = [
   ['Computer Vision', /yolo|vision|opencv|debris/i],
-  ['Embedded', /embedded|raspberry|esp32|cubesat|gyroscope/i],
+  ['Embedded', /embedded|raspberry|esp32|cubesat|gyroscope|adcs/i],
   ['AI Agents', /agent|autonomous/i],
-  ['Compilers', /compiler|lexer|parser|tokeniz|ast|language design/i],
-  ['Systems', /c\+\+|c11|c17|systems|memory|malloc|arraylist/i],
+  ['Compilers', /compiler|lexer|parser|tokeniz|ast|language/i],
+  ['Systems', /c\+\+|c11|c17|header-only|arraylist/i],
   ['RAG', /rag|retrieval|embedding/i],
-  ['Simulation', /simulator|godot|orbital/i],
-  ['HPC', /cuda|hpc|performance|mb\/s/i],
-  ['WASM', /wasm|webassembly/i]
+  ['HPC', /cuda|hpc|mb\/s/i],
+  ['WASM', /wasm|webassembly|arcade/i]
 ];
 
-export function thumbFor(name: string): string {
+type ThumbId = 'cubesat' | 'vibecoding' | 'compiler' | 'arraylist' | 'arcade';
+
+function thumbIdFor(name: string): ThumbId {
   const n = name.toLowerCase();
-  if (n.includes('cubesat') || n.includes('debris')) return '/imgs/proj-cubesat.png';
-  if (n.includes('programming language') || n.includes('from scratch')) return '/imgs/proj-vibecoding.png';
-  if (n.includes('rotate') || n.includes('high performance')) return '/imgs/proj-compiler.png';
-  if (n.includes('arraylist')) return '/imgs/proj-arraylist.png';
-  if (n.includes('arcade')) return '/imgs/proj-arcade.png';
-  if (n.includes('deep agent')) return '/imgs/proj-agents.png';
-  return '/imgs/proj-agents.png';
+  if (n.includes('cubesat') || n.includes('debris')) return 'cubesat';
+  if (n.includes('programming language') || n.includes('from scratch')) return 'vibecoding';
+  if (n.includes('rotate') || n.includes('high performance')) return 'compiler';
+  if (n.includes('arraylist')) return 'arraylist';
+  if (n.includes('arcade')) return 'arcade';
+  throw new Error(`Missing project image for ${name}`);
 }
 
-export function tagsFor(bullets: string[]): string[] {
-  const joined = bullets.join(' ');
+function visualFor(id: ThumbId): ProjectVisual {
+  if (id === 'cubesat') return 'illustration';
+  if (id === 'arcade') return 'illustration';
+  return 'screenshot';
+}
+
+export function thumbFor(name: string): ProjectImage {
+  const id = thumbIdFor(name);
+  return {
+    webp: `/imgs/proj-${id}.webp`,
+    webpSrcSet: `/imgs/proj-${id}-480.webp 480w, /imgs/proj-${id}.webp 960w`,
+    fallback: `/imgs/proj-${id}.jpg`,
+    ...PROJECT_IMAGE_SIZE
+  };
+}
+
+export function tagsFor(project: ProjectEntry): string[] {
+  const joined = `${project.summary} ${project.bullets.join(' ')}`;
   const out: string[] = [];
   for (const [label, re] of tagKeywords) {
     if (re.test(joined)) out.push(label);
@@ -40,44 +68,41 @@ export function tagsFor(bullets: string[]): string[] {
   return out;
 }
 
-export function summaryFor(project: ProjectEntry): string {
-  const first = project.bullets[0] ?? '';
-  const cleaned = first.replace(/^[^:]+:\s*/, '').trim();
-  if (cleaned.length <= 160) return cleaned;
-  return `${cleaned.slice(0, 157).trim()}…`;
+export function displayPeriod(period: string): string {
+  return period.replace(/(\d{4})-(\d{4}|Present)/, '$1–$2');
 }
 
-function imageAltFor(name: string): string {
-  const n = name.toLowerCase();
-  if (n.includes('cubesat')) {
-    return 'CubeSat debris detection interface showing orbital tracking and telemetry visuals.';
+function imageAltFor(id: ThumbId): string {
+  switch (id) {
+    case 'vibecoding':
+      return 'A7 programming language documentation homepage.';
+    case 'compiler':
+      return 'Rotate programming language documentation table of contents.';
+    case 'arraylist':
+      return 'Arraylist documentation homepage with quickstart and API reference links.';
+    case 'cubesat':
+      return 'Illustration of a CubeSat above Earth.';
+    case 'arcade':
+      return 'Illustration of a bartop arcade console with illuminated controls.';
+    default:
+      return '';
   }
-  if (n.includes('arcade')) {
-    return 'Custom arcade cabinet hardware with illuminated controls and a retro game display.';
-  }
-  if (n.includes('programming language')) {
-    return 'Programming language project interface with compiler diagnostics and syntax views.';
-  }
-  if (n.includes('compiler') || n.includes('rotate')) {
-    return 'High-performance compiler toolchain with syntax diagnostics and tokenization views.';
-  }
-  if (n.includes('arraylist')) {
-    return 'C dynamic array library documentation and API reference interface.';
-  }
-  if (n.includes('deep agent')) {
-    return 'Multi-agent AI system architecture with orchestration and memory layers.';
-  }
-  return `${name} project preview.`;
 }
 
 export function toDisplayProject(project: ProjectEntry): DisplayProject {
+  const id = thumbIdFor(project.name);
+  const visual = visualFor(id);
   return {
     ...project,
     image: thumbFor(project.name),
-    imageAlt: imageAltFor(project.name),
-    summary: summaryFor(project),
-    tags: tagsFor(project.bullets)
+    imageAlt: imageAltFor(id),
+    visual,
+    tags: tagsFor(project)
   };
 }
 
 export const displayProjects = profile.projects.map(toDisplayProject);
+
+export function projectsIn(group: ProjectGroup): DisplayProject[] {
+  return displayProjects.filter((project) => project.group === group);
+}

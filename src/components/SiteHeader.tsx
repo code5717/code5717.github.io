@@ -1,8 +1,10 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { profile } from '../data/profile';
 import { navItems, RESUME_PATH, type SectionId } from '../lib/nav';
-import { IconArrowRight, IconMenu } from '../lib/icons';
-import { useMobileMenuMotion } from '../lib/gsap/dom';
+import { IconArrowUpRight, IconMenu } from '../lib/icons';
+
+const MENU_FADE_MS = 150;
+const resumeLabel = 'Resume PDF, opens in a new tab';
 
 type SiteHeaderProps = {
   topbarScrolled: boolean;
@@ -14,6 +16,10 @@ type SiteHeaderProps = {
   onCloseMenu: () => void;
 };
 
+function menuFadeMs() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : MENU_FADE_MS;
+}
+
 export default function SiteHeader({
   topbarScrolled,
   menuOpen,
@@ -23,36 +29,50 @@ export default function SiteHeader({
   onToggleMenu,
   onCloseMenu
 }: SiteHeaderProps) {
-  const backdropRef = useRef<HTMLDivElement>(null);
-  const drawerRef = useRef<HTMLElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const [a11yClosed, setA11yClosed] = useState(!menuOpen);
+  const hideFromA11y = !menuOpen && a11yClosed;
 
-  useMobileMenuMotion(menuOpen, { backdropRef, drawerRef, menuButtonRef });
+  useEffect(() => {
+    if (menuOpen) {
+      setA11yClosed(false);
+      return;
+    }
+
+    const ms = menuFadeMs();
+    if (ms === 0) {
+      setA11yClosed(true);
+      return;
+    }
+
+    const id = window.setTimeout(() => setA11yClosed(true), ms);
+    return () => window.clearTimeout(id);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    if (drawer) drawer.inert = hideFromA11y;
+  }, [hideFromA11y]);
 
   return (
     <>
       <header className={`topbar ${topbarScrolled ? 'topbar--scrolled' : ''}`}>
-        <a href="#hero" className="brand-mark" data-magnetic aria-label={`${profile.name} home`}>
+        <a href="#hero" className="brand-mark" aria-label={`${profile.name} home`}>
           <span className="brand-mark__meta">
-            <strong>{profile.name}</strong>
-            <small>Living in Kingdom of Saudi Arabia · Canadian Citizen</small>
+            <strong>{profile.shortName}</strong>
           </span>
         </a>
 
-        <div className="topbar__status">
-          <span className="status-dot" />
-          <span>Available for new opportunities</span>
-        </div>
-
         <nav className="topbar__nav" aria-label="Primary">
           <div className="desktop-nav">
-            {navItems.slice(1).map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 className={`desktop-nav__link ${activeSection === item.id ? 'desktop-nav__link--active' : ''}`}
                 aria-current={activeSection === item.id ? 'location' : undefined}
               >
-                {item.label === "Let's Connect" ? 'Connect' : item.label}
+                {item.label}
               </a>
             ))}
           </div>
@@ -63,9 +83,10 @@ export default function SiteHeader({
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-controls="mobile-navigation"
             aria-expanded={menuOpen}
+            aria-haspopup="dialog"
             onClick={onToggleMenu}
           >
-            <IconMenu size={18} />
+            <IconMenu size={20} />
           </button>
         </nav>
 
@@ -74,30 +95,31 @@ export default function SiteHeader({
           href={RESUME_PATH}
           target="_blank"
           rel="noopener noreferrer"
-          data-magnetic
-          aria-label="Download Abdussamad Farooq Saeed resume PDF"
+          aria-label={resumeLabel}
         >
-          <span>Download Resume</span>
-          <IconArrowRight size={13} />
+          <span>Resume</span>
+          <IconArrowUpRight size={16} />
         </a>
-
-        <div className="topbar__progress" aria-hidden="true" />
       </header>
 
       <div
-        ref={backdropRef}
         className={`mobile-menu-backdrop ${menuOpen ? 'is-open' : ''}`}
-        aria-hidden={!menuOpen}
+        aria-hidden="true"
         onClick={onCloseMenu}
       />
 
-      <nav
+      <div
+        role={menuOpen ? 'dialog' : undefined}
+        aria-modal={menuOpen ? true : undefined}
         ref={drawerRef}
         id="mobile-navigation"
         className={`mobile-menu mobile-menu--drawer ${menuOpen ? 'is-open' : ''}`}
         aria-label="Main navigation"
-        aria-hidden={!menuOpen}
+        aria-hidden={hideFromA11y ? true : undefined}
       >
+        <button type="button" className="mobile-menu__close" onClick={onCloseMenu} tabIndex={menuOpen ? 0 : -1}>
+          Close menu
+        </button>
         {navItems.map((item, index) => (
           <a
             key={item.href}
@@ -108,7 +130,6 @@ export default function SiteHeader({
             onClick={onCloseMenu}
             tabIndex={menuOpen ? 0 : -1}
           >
-            <span className="mobile-menu__index">{String(index + 1).padStart(2, '0')}</span>
             <span>{item.label}</span>
           </a>
         ))}
@@ -119,12 +140,12 @@ export default function SiteHeader({
           rel="noopener noreferrer"
           onClick={onCloseMenu}
           tabIndex={menuOpen ? 0 : -1}
-          aria-label="Download Abdussamad Farooq Saeed resume PDF"
+          aria-label={resumeLabel}
         >
-          <span>Download Resume</span>
-          <IconArrowRight size={13} />
+          <span>Resume</span>
+          <IconArrowUpRight size={16} />
         </a>
-      </nav>
+      </div>
     </>
   );
 }

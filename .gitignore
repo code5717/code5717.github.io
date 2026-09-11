@@ -24,3 +24,9 @@ pnpm-debug.log*
 
 # local resume variants (not in public/)
 /RESUME-*
+
+# Local review evidence and browser output
+/.grok/
+/.hallmark/
+/test-results/
+/playwright-report/

@@ -1,0 +1,21 @@
+@use '../abstracts/mixins' as mix;
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: var(--shell-pad-left);
+  z-index: 50;
+  transform: translateY(-110%);
+  min-block-size: var(--control-size);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-base-150);
+  color: var(--color-text);
+  // Appear instantly; never animate the focus ring or the reveal.
+  transition: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  @include mix.focus-visible;
+}

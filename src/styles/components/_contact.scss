@@ -1,0 +1,156 @@
+/* Hallmark · component: contact-bar · genre: editorial · theme: existing palette
+ * states: default · hover · focus · active · disabled · loading · error · success
+ * contrast: pass
+ */
+@use '../abstracts/breakpoints' as bp;
+@use '../abstracts/mixins' as mix;
+
+.contact-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding-block: var(--space-xl);
+  border-block-start: var(--rule-width) solid var(--color-line);
+  opacity: 1;
+}
+
+.contact-bar > * {
+  min-inline-size: 0;
+}
+
+.contact-bar h2 {
+  font-size: var(--text-title);
+  font-style: normal;
+}
+
+.contact-bar__lede {
+  max-inline-size: 36ch;
+  margin-block-start: var(--space-sm);
+  color: var(--color-muted);
+}
+
+.contact-bar__email {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  align-content: center;
+  min-block-size: var(--control-size);
+  margin-block-end: var(--space-sm);
+  font-size: var(--text-lede);
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule-width);
+  text-underline-offset: var(--rule-underline-offset);
+}
+
+.contact-bar__detail p {
+  max-inline-size: 100%;
+  margin-block: var(--space-2xs);
+  text-align: start;
+}
+
+.contact-bar__detail small,
+.section-label {
+  color: var(--color-muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.contact-links > a {
+  @include mix.text-link;
+}
+
+.copy-email-group {
+  flex-basis: 100%;
+  min-inline-size: 0;
+}
+
+.copy-email {
+  @include mix.control;
+  padding-inline: var(--space-sm);
+  white-space: nowrap;
+}
+
+.copy-email:focus-visible {
+  @include mix.focus-visible;
+  transition: none;
+}
+
+.copy-email[data-state='copying'] {
+  color: var(--color-disabled);
+  cursor: progress;
+}
+
+.copy-email[data-state='copied'] {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.copy-email[data-state='error'] {
+  border-color: var(--color-error);
+}
+
+.copy-email__status {
+  min-block-size: 1lh;
+  margin-block-start: var(--space-2xs);
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+}
+
+.copy-email-group:has([data-state='error']) .copy-email__status {
+  color: var(--color-error);
+}
+
+.copy-email__address {
+  display: none;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  user-select: text;
+  color: var(--color-text);
+}
+
+.copy-email-group:has([data-state='error']) .copy-email__address {
+  display: block;
+}
+
+.copy-email-group:has([data-state='error']) .copy-email__address {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule-width);
+  text-underline-offset: var(--rule-underline-offset);
+}
+
+@include mix.hover {
+  .copy-email:not([data-state='copying']):hover {
+    color: var(--color-hover);
+  }
+
+  .copy-email[data-state='copied']:hover {
+    color: var(--color-accent);
+  }
+
+  .copy-email[data-state='error']:hover {
+    color: var(--color-hover);
+    border-color: var(--color-error);
+  }
+}
+
+@include bp.up(lg) {
+  .contact-bar {
+    grid-template-columns: minmax(12rem, var(--rail)) minmax(0, 1fr);
+    column-gap: var(--space-3xl);
+    row-gap: var(--space-xl);
+  }
+
+  .contact-bar__detail {
+    grid-column: 2;
+  }
+
+  .contact-bar__intro {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+}

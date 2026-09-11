@@ -1,0 +1,62 @@
+@use '../abstracts/breakpoints' as bp;
+
+.content-split--skills {
+  align-items: start;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+}
+
+.skill-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-sm);
+  min-inline-size: 0;
+  padding-block: var(--space-md);
+  border-block-end: var(--rule-width) solid var(--color-line);
+}
+
+.skill-card:first-child {
+  border-block-start: var(--rule-width) solid var(--color-line);
+}
+
+.skill-card__title {
+  font-size: var(--text-mark);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+}
+
+.tag-row span {
+  display: inline-block;
+  font-size: var(--text-meta);
+  opacity: 1;
+}
+
+@include bp.up(md) {
+  .skill-card {
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+@include bp.up(lg) {
+  .skill-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+}

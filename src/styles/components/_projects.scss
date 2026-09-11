@@ -1,0 +1,214 @@
+@use '../abstracts/breakpoints' as bp;
+@use '../abstracts/mixins' as mix;
+
+
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl) var(--space-lg);
+  border-block-start: var(--rule-width) solid var(--color-line);
+  padding-block-start: var(--space-xl);
+}
+
+
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding-block-end: var(--space-xl);
+  border-block-end: var(--rule-width) solid var(--color-line);
+  min-inline-size: 0;
+}
+
+
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding-block-start: var(--space-sm);
+}
+
+
+.project-card--linked {
+  position: relative;
+}
+
+.project-card__media {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1.6;
+  overflow: clip;
+  margin-block-end: var(--space-sm);
+  background: var(--color-base-100);
+  border: var(--rule-width) solid var(--color-line);
+}
+
+.project-card__media picture,
+.project-card__media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+
+.project-card__media img {
+  object-fit: cover;
+}
+
+.project-card__image-label {
+  position: absolute;
+  inset-inline-start: var(--space-2xs);
+  inset-block-end: var(--space-2xs);
+  padding: var(--space-3xs) var(--space-2xs);
+  font-size: var(--text-meta);
+  background: var(--color-base-0);
+  color: var(--color-text);
+}
+
+.project-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-sm);
+}
+
+.project-card__period {
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-card__title {
+  margin-block-start: var(--space-sm);
+  font-size: var(--text-card);
+}
+
+.project-card__link {
+  color: inherit;
+}
+
+.project-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.project-card__link:focus-visible {
+  @include mix.focus-visible;
+}
+
+@supports selector(:has(*)) {
+  .project-card--linked:has(.project-card__link:focus-visible) {
+    @include mix.focus-visible;
+  }
+
+  .project-card--linked:has(.project-card__link:focus-visible) .project-card__link:focus-visible {
+    outline: none;
+  }
+}
+
+.project-card__link-icon {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-inline-start: var(--space-2xs);
+  opacity: 0.72;
+}
+
+.project-card__summary {
+  margin-block-start: var(--space-sm);
+  max-inline-size: 100%;
+  color: var(--color-muted);
+  text-align: start;
+  text-wrap: pretty;
+}
+
+.project-card__tags,
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-sm);
+}
+
+.project-card__tags {
+  margin-block-start: var(--space-lg);
+}
+
+.project-card__tags span {
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+}
+
+@include mix.hover {
+  .project-card--linked .project-card__media img,
+  .project-card--linked .project-card__link-icon {
+    transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .project-card--linked:hover .project-card__media img {
+    opacity: 0.92;
+  }
+
+  .project-card--linked:hover .project-card__link-icon {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
+
+@include mix.reduced-motion {
+  .project-card--linked .project-card__media img,
+  .project-card--linked .project-card__link-icon {
+    transition: none;
+    transform: none;
+  }
+}
+
+.project-card:last-child {
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+
+@include bp.up(md) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+
+}
+
+.projects-heading {
+  position: static;
+  margin-block-end: var(--space-2xl);
+}
+
+.project-group + .project-group {
+  margin-block-start: var(--space-3xl);
+}
+
+.project-group__heading {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 500;
+  margin-block-end: var(--space-md);
+}
+
+.project-software {
+  display: grid;
+  gap: var(--space-xl);
+  border-block-start: var(--rule-width) solid var(--color-line);
+  padding-block-start: var(--space-xl);
+}
+
+@include bp.up(md) {
+  .project-software .project-card {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.35fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .project-software .project-card__body {
+    padding-block-start: 0;
+  }
+}

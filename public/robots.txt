@@ -3,7 +3,7 @@ Allow: /
 Content-Signal: ai-train=no, ai-input=yes, search=yes
 
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: ChatGPT-User
 Allow: /
@@ -12,18 +12,18 @@ User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: CCBot
-Allow: /
+Disallow: /
 
 User-agent: PerplexityBot
-Allow: /
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
+Disallow: /
 
 Sitemap: https://code5717.github.io/sitemap.xml

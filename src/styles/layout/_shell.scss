@@ -1,0 +1,7 @@
+.site-shell {
+  max-inline-size: calc(var(--content-width) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--shell-pad-left) var(--shell-pad-right);
+  padding-block-start: max(var(--space-sm), env(safe-area-inset-top));
+  padding-block-end: max(var(--space-3xl), env(safe-area-inset-bottom));
+}
