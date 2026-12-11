@@ -24,4 +24,4 @@ export const heroSignal = [
   'Systems design'
 ];
 
-export const RESUME_PATH = '/RESUME-ABDUSSAMAD-SEP26.pdf';
+export const RESUME_PATH = '/Abdussamad-Farooq-Saeed-Resume.pdf';

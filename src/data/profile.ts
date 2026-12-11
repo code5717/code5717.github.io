@@ -3,7 +3,6 @@ export interface ContactLinks {
   portfolio: string;
   linkedin: string;
   email: string;
-  phone: string;
 }
 
 export type EmploymentType = 'Full-time' | 'Part-time' | 'Internship';
@@ -65,20 +64,18 @@ export const profile = {
   name: 'Abdussamad Farooq Saeed',
   shortName: 'AFS',
   location: 'Kingdom of Saudi Arabia',
-  citizenship: 'Canadian',
-  headline: 'AI Engineer',
+  headline: 'Senior AI Engineer · FDE',
   statement: 'I build production AI systems.',
-  lede: 'Agent infrastructure, Arabic AI, computer vision, high-performance computing, and embedded systems.',
+  lede: 'Forward-deployed engineering, AI evaluation, Linux infrastructure, and systems programming.',
   experienceIntro:
     'Selected roles. Overlapping 2025 dates include concurrent part-time research and client deployments. Full chronology is in the resume.',
   about:
-    'AI Engineer building production LLM systems, autonomous AI agents, and enterprise AI deployments. As a Forward Deployed AI Engineer, I work directly with government and commercial clients to design, deploy, and optimize AI solutions. My background spans Linux, high-performance computing, systems programming, and computer vision.',
+    'Forward-deployed AI and software engineer building production LLM systems and agent platforms. I work with government and commercial clients to translate requirements into reliable, deployed systems. My background spans Linux infrastructure, systems programming, AI evaluation, computer vision, and compiler research.',
   contacts: {
     github: 'https://github.com/code5717',
     portfolio: 'https://code5717.github.io',
     linkedin: 'https://linkedin.com/in/code5717',
-    email: 'abdussamadf350@gmail.com',
-    phone: '+966 55 950 8722'
+    email: 'abdussamadf2017@gmail.com'
   } as ContactLinks,
   experience: [
     {
@@ -90,9 +87,9 @@ export const profile = {
       employmentType: 'Full-time',
       featured: true,
       bullets: [
-        'Build production agentic systems for autonomous software-development workflows, including Next.js applications those agents drive.',
-        'Deploy those systems with government and commercial clients as a forward-deployed engineer.',
-        'Integrate RAG, tool calling, and autonomous workflows into client platforms.'
+        'Build agent runtimes and application platforms with LLMs, tool integrations, streaming, and deployment workflows.',
+        'Work directly with clients on requirements, architecture, and technical delivery.',
+        'Evaluate task success, decision quality, reliability, latency, and cost; improve verification and deployment pipelines.'
       ]
     },
     {
@@ -154,8 +151,8 @@ export const profile = {
       employmentType: 'Part-time',
       featured: false,
       bullets: [
-        'Built AI agents for automated penetration testing using lightweight LLMs.',
-        'Designed and maintained Linux infrastructure supporting multiple postdoctoral cybersecurity researchers.'
+        'Conducted security-focused AI research and model evaluation.',
+        'Maintained Linux HPC infrastructure for research workflows.'
       ]
     },
     {
@@ -167,8 +164,7 @@ export const profile = {
       employmentType: 'Internship',
       featured: false,
       bullets: [
-        'Created cybersecurity datasets with 35,000+ malware scripts used to train 20+ LLMs.',
-        'Built a multimodal AI agent with terminal control, Python execution, web search, and RAG.'
+        'Built research tooling for model evaluation, dataset preparation, and static code analysis.'
       ]
     }
   ] as ExperienceEntry[],
@@ -266,7 +262,7 @@ export const profile = {
     },
     {
       label: 'Engineering',
-      items: ['Python', 'TypeScript', 'C', 'C++', 'Go']
+      items: ['Python', 'TypeScript', 'C', 'C++', 'Go', 'Zig', 'Compiler design', 'Formal verification']
     }
   ] as SkillGroup[],
   certification: {

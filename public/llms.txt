@@ -1,11 +1,11 @@
 # Abdussamad Farooq Saeed
 
-> Personal portfolio for Abdussamad Farooq Saeed, an AI Engineer in Al-Khobar, Saudi Arabia focused on production LLM systems, agentic workflows, Arabic NLP, computer vision, high-performance computing, and embedded systems.
+> Personal portfolio for Abdussamad Farooq Saeed, a Senior AI Engineer and Forward Deployed Engineer in Al-Khobar, Saudi Arabia focused on production LLM systems, agent infrastructure, AI evaluation, Linux infrastructure, and systems programming.
 
 ## Primary resources
 
 - [Portfolio Home](https://code5717.github.io/) - Professional experience, personal projects, skills, background, and contact.
-- [Resume PDF](https://code5717.github.io/RESUME-ABDUSSAMAD-SEP26.pdf) - Current resume for recruiters, collaborators, and agents summarizing professional experience.
+- [Resume PDF](https://code5717.github.io/Abdussamad-Farooq-Saeed-Resume.pdf) - Current resume for recruiters, collaborators, and agents summarizing professional experience.
 
 ## Project links
 
@@ -19,5 +19,5 @@
 
 ## Contact
 
-- [Email Abdussamad Farooq Saeed](mailto:abdussamadf350@gmail.com)
+- [Email Abdussamad Farooq Saeed](mailto:abdussamadf2017@gmail.com)
 - [LinkedIn Profile](https://linkedin.com/in/code5717)

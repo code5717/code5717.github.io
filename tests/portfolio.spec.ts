@@ -53,7 +53,7 @@ test('email fallback remains usable and every current resume link serves the new
   await page.goto('/');
   await page.getByRole('button', { name: 'Copy email', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('Copy failed');
-  await expect(page.locator('.copy-email__address')).toHaveText('abdussamadf350@gmail.com');
+  await expect(page.locator('.copy-email__address')).toHaveText('abdussamadf2017@gmail.com');
   await expect(page.locator('#connect a[href^="mailto:"]')).toHaveCount(1);
   const links = await page.locator('a[href$=".pdf"]').evaluateAll(es => es.map(e => e.getAttribute('href')));
   expect(links.length).toBeGreaterThan(0);
@@ -62,6 +62,9 @@ test('email fallback remains usable and every current resume link serves the new
   expect(response.ok()).toBe(true);
   expect(await response.body()).toEqual(await readFile(`public${RESUME_PATH}`));
   expect((await request.get('/RESUME-ABDUSSAMAD-APRIL-2026.pdf')).ok()).toBe(true);
+  const legacy = await request.get('/RESUME-ABDUSSAMAD-SEP26.pdf');
+  expect(legacy.ok()).toBe(true);
+  expect(await legacy.body()).toEqual(await response.body());
 });
 
 
@@ -96,7 +99,7 @@ test('copy waits for the clipboard, confirms success and restores the label', as
   await expect(pending).toBeEnabled();
   await expect(pending).toBeFocused();
   await expect(pending).toHaveAttribute('aria-busy', 'true');
-  await expect(page.locator('html')).toHaveAttribute('data-copy-request', 'abdussamadf350@gmail.com');
+  await expect(page.locator('html')).toHaveAttribute('data-copy-request', 'abdussamadf2017@gmail.com');
   await expect(page.getByRole('status')).toHaveText('Copying email address.');
   await page.evaluate(() => window.dispatchEvent(new Event('test-copy-resolve')));
   await expect(page.getByRole('button', { name: 'Copied', exact: true })).toBeEnabled();
@@ -178,10 +181,10 @@ test('styles compile from Sass without Tailwind and keep roman headings plus foc
 
 test('document metadata, structured data, and crawler files are present', async ({ page, request }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Abdussamad Farooq Saeed | AI Engineer');
+  await expect(page).toHaveTitle('Abdussamad Farooq Saeed | Senior AI Engineer');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    /Abdussamad Farooq Saeed is an AI Engineer in Al-Khobar/
+    /Abdussamad Farooq Saeed is a Senior AI Engineer and Forward Deployed Engineer in Al-Khobar/
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://code5717.github.io/');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
@@ -190,7 +193,7 @@ test('document metadata, structured data, and crawler files are present', async 
   );
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
     'content',
-    /Abdussamad Farooq Saeed is an AI Engineer in Al-Khobar/
+    /Abdussamad Farooq Saeed is a Senior AI Engineer and Forward Deployed Engineer in Al-Khobar/
   );
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
     'content',
@@ -201,6 +204,7 @@ test('document metadata, structured data, and crawler files are present', async 
     return JSON.parse(element.textContent || '');
   });
   expect(jsonLd['@type']).toBe('Person');
+  expect(jsonLd.email).toBe('mailto:abdussamadf2017@gmail.com');
   expect(jsonLd.image).toBe('https://code5717.github.io/imgs/pfp-1040.webp');
   expect(jsonLd.alumniOf).toMatchObject({
     '@type': 'CollegeOrUniversity',
@@ -245,5 +249,5 @@ test('copy writes the actual address with browser clipboard permission', async (
   await page.goto('/');
   await page.getByRole('button', { name: 'Copy email', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Copied', exact: true })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('abdussamadf350@gmail.com');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('abdussamadf2017@gmail.com');
 });
